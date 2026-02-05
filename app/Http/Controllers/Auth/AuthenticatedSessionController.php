@@ -33,7 +33,14 @@ class AuthenticatedSessionController extends Controller
 
         $request->session()->regenerate();
 
-        return redirect()->intended(route('dashboard', absolute: false));
+        // return redirect()->intended(route('dashboard', absolute: false));
+        $user = $request->user();
+        // dd($request->user()->role);
+
+        return match ($user->role) {
+            'owner' => redirect('/owner/dashboard'),
+            default => redirect('/dashboard'),
+        };
     }
 
     /**

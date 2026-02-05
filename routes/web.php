@@ -4,6 +4,9 @@ use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
+use App\Http\Controllers\Owner\DashboardController;
+
+
 
 Route::get('/', function () {
     return redirect()->route('dashboard');
@@ -21,10 +24,13 @@ Route::middleware('auth')->group(function () {
     Route::get('/users', [UserController::class, 'index'])->name('users.index');
     Route::get('/users/create', [UserController::class, 'create']);
     Route::post('/users', [UserController::class, 'store']);
+
+    Route::middleware(['role:owner'])->group(function () {
+        Route::get('/owner/dashboard', [DashboardController::class, 'index']);
+    });
+
 });
 
-Route::middleware(['auth', 'role:owner'])->group(function () {
-    // owner routes
-});
+
 
 require __DIR__.'/auth.php';
