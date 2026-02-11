@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Room;
 use App\Models\Payment;
 use Inertia\Inertia;
+use App\Models\Kost;
 
 class DashboardController extends Controller
 {
@@ -23,6 +24,7 @@ class DashboardController extends Controller
             'monthlyIncome' => Payment::whereHas('tenant.room.kost', fn ($q) =>
                 $q->where('user_id', $user->id)
             )->where('status', 'paid')->sum('amount'),
+            'kosts' => Kost::where('user_id', $user->id)->get(),
         ]);
     }
 }
